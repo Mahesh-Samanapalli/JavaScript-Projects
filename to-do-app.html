@@ -3,16 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo App</title>
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-    <h1>Todo App</h1>
-    <ul>
-        <li>Item 1</li>
-        <li>Item 2</li>
-        <li>Item 3</li>
-    </ul>
-    <input type="text" placeholder="Add a new item">
-    <button>Add</button>
+    <div class="todo-container">
+        <h1>My To-Do List</h1>
+        <div class="input-section">
+            <input type="text" id="new-task-input" placeholder="Add a new task...">
+            <button id="add-task-btn">Add Task</button>
+        </div>
+        <ul id="task-list">
+            <!-- Task items will be added here by JavaScript -->
+        </ul>
+        <div class="footer-section">
+            <span id="tasks-remaining">0 tasks remaining</span>
+            <span id="tasks-completed">0 completed</span>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
