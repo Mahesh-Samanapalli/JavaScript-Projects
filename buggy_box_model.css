@@ -1,0 +1,161 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 15px;
+    padding: 0;
+    background-color: #f3e5f5; /* Light purple */
+    color: #333;
+}
+
+header {
+    background: #6a1b9a; /* Deep purple */
+    color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    background-color: #fff;
+    border: 1px solid #ce93d8;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #8e24aa; /* Medium purple */
+    border-bottom: 2px solid #e1bee7;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+p.description {
+    font-style: italic;
+    color: #757575;
+    margin-top: 20px;
+    line-height: 1.4;
+}
+
+/* Bug 1 Styles: Adjacent Sibling Margin Collapse */
+.element-a {
+    background-color: #e3f2fd; /* Light blue */
+    border: 1px solid #90caf9;
+    padding: 15px;
+    margin-bottom: 20px; /* Should create space below */
+    color: #1976d2;
+}
+.element-b {
+    background-color: #e8f5e9; /* Light green */
+    border: 1px solid #a5d6a7;
+    padding: 15px;
+    margin-top: 30px; /* Should create space above */
+    color: #388e3c;
+}
+
+/* Bug 2 Styles: Parent-Child Margin Collapse */
+.parent-box {
+    background-color: #ffe0b2; /* Light orange */
+    border: 2px dashed #ffb74d;
+    margin-top: 40px; /* Intended space from heading */
+    padding-left: 10px;
+    padding-right: 10px;
+    /* Missing property to prevent child margin collapse */
+}
+.child-text {
+    background-color: #fff3e0; /* Even lighter orange */
+    margin-top: 50px; /* This margin is collapsing with parent's margin-top */
+    padding: 15px;
+    border: 1px solid #ffcc80;
+    color: #e65100;
+}
+
+/* Bug 3 Styles: Overlapping Elements (Excessive Margins) */
+.top-item,
+.middle-item,
+.bottom-item {
+    width: 200px;
+    height: 80px;
+    background-color: #f8bbd0; /* Light pink */
+    border: 1px solid #f48fb1;
+    text-align: center;
+    line-height: 80px;
+    color: #ad1457;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.top-item {
+    margin-bottom: -30px; /* Negative margin causing overlap */
+}
+
+.middle-item {
+    margin-top: -20px; /* Negative margin causing overlap */
+    margin-bottom: 40px;
+    background-color: #ffcdd2;
+}
+
+.bottom-item {
+    background-color: #fce4ec;
+    margin-top: 0; /* Expected to be separated by middle-item's margin-bottom */
+}
+
+/* Bug 4 Styles: Container Overflow (Box-Sizing Interaction) */
+.container-wrapper {
+    width: 300px;
+    background-color: #b3e5fc; /* Light blue */
+    border: 2px solid #4fc3f7;
+    margin: 20px 0;
+    padding: 10px;
+    overflow-x: hidden; /* Added to make overflow noticeable */
+    box-sizing: content-box; /* Default, but explicit */
+}
+.inner-content {
+    width: 100%; /* Intended to be 100% of container's content area */
+    padding: 20px;
+    border: 1px solid #29b6f6;
+    background-color: #e0f7fa;
+    color: #01579b;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Bug 5 Styles: Misaligned List Items (Inline-Block Margins) */
+.icon-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    text-align: center;
+}
+.icon-list li {
+    display: inline-block;
+    background-color: #d1c4e9; /* Light violet */
+    border: 1px solid #9575cd;
+    padding: 10px 15px;
+    margin: 0 30px; /* Excessive horizontal margin */
+    color: #4527a0;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #6a1b9a;
+    color: #fff;
+    margin-top: 40px;
+    font-size: 0.9em;
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model Concepts</title>
+    <link rel="stylesheet" href="box_model_styles.css">
+</head>
+<body>
+    <header>
+        <h1>Understanding the CSS Box Model</h1>
+        <p>Every element on a web page is a rectangular box. Let's explore its components.</p>
+    </header>
+
+    <main>
+        <section id="overview">
+            <h2>Overview of the Box Model</h2>
+            <div class="box-model-diagram">
+                <div class="margin-outer">
+                    <div class="border-outer">
+                        <div class="padding-outer">
+                            <div class="content-outer">Content Area</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>From the inside out: Content, Padding, Border, and Margin.</p>
+        </section>
+
+        <section id="content-area">
+            <h2>1. Content Area</h2>
+            <div class="box content-example">This is the actual content of the element. Its size is determined by <code>width</code> and <code>height</code>.</div>
+            <p>This is where your text, images, or other media will live. When you set a <code>width</code> or <code>height</code>, by default, you are setting the dimensions of this area.</p>
+        </section>
+
+        <section id="padding">
+            <h2>2. Padding</h2>
+            <div class="box padding-example">This is the padding. It creates space between the content and the border. Padding takes on the background color of the element.</div>
+            <p>Padding adds internal space. Think of it as cushioning around your content. It can be set for all sides, or individually (e.g., <code>padding-top</code>, <code>padding-bottom</code>).</p>
+        </section>
+
+        <section id="border">
+            <h2>3. Border</h2>
+            <div class="box border-example">This is the border. It's a line that separates the padding from the margin.</div>
+            <p>The border provides a visual boundary for your element. You can control its width, style (solid, dashed, etc.), and color.</p>
+        </section>
+
+        <section id="margin">
+            <h2>4. Margin</h2>
+            <div class="box margin-example">This is the margin. It creates transparent space outside the border, separating this element from others.</div>
+            <p>Margin adds external space. It pushes other elements away from the current element. Margins are always transparent.</p>
+        </section>
+
+        <section id="box-sizing">
+            <h2>5. The <code>box-sizing</code> Property</h2>
+            <p>This property controls how the <code>width</code> and <code>height</code> of an element are calculated.</p>
+
+            <h3><code>box-sizing: content-box;</code> (Default)</h3>
+            <div class="box content-box-example">
+                <p><code>width: 200px;</code><br><code>padding: 20px;</code><br><code>border: 5px solid;</code></p>
+                <p><strong>Total width will be: 200px (content) + 40px (padding) + 10px (border) = 250px</strong></p>
+            </div>
+            <p>With <code>content-box</code>, <code>width</code> and <code>height</code> refer only to the content area. Padding and border are *added* to these dimensions, making the element larger.</p>
+
+            <h3><code>box-sizing: border-box;</code></h3>
+            <div class="box border-box-example">
+                <p><code>width: 200px;</code><br><code>padding: 20px;</code><br><code>border: 5px solid;</code></p>
+                <p><strong>Total width will be: 200px</strong> (content, padding, and border are *included* within the 200px)</p>
+            </div>
+            <p>With <code>border-box</code>, <code>width</code> and <code>height</code> refer to the entire element, including padding and border. This is generally preferred for easier layout design.</p>
+        </section>
+
+        <section id="collapsing-margins">
+            <h2>6. Collapsing Margins</h2>
+            <div class="collapsing-margin-example">
+                <div class="margin-top-bottom" style="margin-bottom: 30px;">Element 1 (margin-bottom: 30px)</div>
+                <div class="margin-top-bottom" style="margin-top: 20px;">Element 2 (margin-top: 20px)</div>
+            </div>
+            <p>Notice the space between Element 1 and Element 2. Instead of adding up (30px + 20px = 50px), the margins collapse, and the space between them is the <strong>larger of the two margins (30px)</strong>.</p>
+            <p class="note">Collapsing margins only occur vertically between block-level elements. They do not collapse with padding, borders, or horizontally.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CSS Box Model Tutorial</p>
+    </footer>
+</body>
+</html>

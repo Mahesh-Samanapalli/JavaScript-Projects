@@ -1,0 +1,108 @@
+/* Buggy General Body Styles */
+bodi {
+    font-family: 'Verdana', sans-serif;
+    line-height: 1.5;
+    margin: 10px;
+    padding: 0;
+    background-color: #f0f8ff;
+    color: #444
+}
+
+header {
+    background: #555;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2em
+}
+
+section {
+    padding: 15px;
+    margin-botom: 15px;
+    border-bottom: 1px solid #ccc;
+}
+
+h2 {
+    color: #dc3545;
+}
+
+/* Link Styles */
+a {
+    color: #17a2b8;
+    text-decoration: none;
+}
+
+a:hove {
+    text-decoration: underline;
+}
+
+/* Image Styles */
+img {
+    max-width: 90%; /* Should be 100% for responsiveness */
+    height: auto;
+    display: bloc;
+    margin: 5px;
+    border: 2px solid #ffc107;
+}
+
+/* List Styles */
+#buggy-lists ul li {
+    list-style-type: circle;
+    color: #6c757d;
+}
+
+/* Div and Span Styles */
+.wrong-class {
+    background-color: #ffeeba;
+    padding: 10px;
+    margin: 10px 0;
+    border-left: 3px solid #ffc107;
+}
+
+.highlighted { /* This class name is intentionally misspelled in HTML */
+    background-color: pink;
+    font-weight: bold;
+}
+
+/* Form Styles */
+form label {
+    display: inline;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="password"] {
+    width: 90%; /* Should be 100% */
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+form button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+form button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #555;
+    color: #fff;
+    margin-top: 15px;
+}

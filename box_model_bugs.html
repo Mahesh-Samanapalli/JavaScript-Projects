@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Box Model & Margin Debugging Challenge</title>
+    <link rel="stylesheet" href="buggy_box_model.css">
+</head>
+<body>
+    <header>
+        <h1>Box Model & Margin Debugging Challenge</h1>
+        <p>Your mission: Identify and fix these misplacement issues related to margins and box-sizing!</p>
+    </header>
+
+    <main>
+        <section id="bug-1">
+            <h2>Bug 1: Unexpected Vertical Space (Adjacent Sibling Collapse)</h2>
+            <div class="element-a">I am Element A. I should have 20px space below me.</div>
+            <div class="element-b">I am Element B. I should have 30px space above me.</div>
+            <p class="description"><strong>Intended:</strong> 50px of space between Element A and Element B (20px + 30px).
+                <br><strong>Observed:</strong> There's less space than expected. Why?</p>
+        </section>
+
+        <section id="bug-2">
+            <h2>Bug 2: Parent Top Margin Affected by Child (Parent-Child Collapse)</h2>
+            <div class="parent-box">
+                <p class="child-text">I am a child element. I have a top margin.</p>
+            </div>
+            <p class="description"><strong>Intended:</strong> The parent box should sit 40px below the heading above it, with the child text starting inside the parent.
+                <br><strong>Observed:</strong> The entire parent box seems to be pushed down more than 40px, or its top edge is aligned unexpectedly with the child's text.</p>
+        </section>
+
+        <section id="bug-3">
+            <h2>Bug 3: Overlapping Elements (Excessive Margins)</h2>
+            <div class="top-item">Top Item</div>
+            <div class="middle-item">Middle Item</div>
+            <div class="bottom-item">Bottom Item</div>
+            <p class="description"><strong>Intended:</strong> Each item should be clearly separated from the others without overlapping.
+                <br><strong>Observed:</strong> The middle item appears to overlap with the top or bottom item.</p>
+        </section>
+
+        <section id="bug-4">
+            <h2>Bug 4: Container Overflow (Box-Sizing Interaction)</h2>
+            <div class="container-wrapper">
+                <div class="inner-content">This inner content is supposed to fit perfectly inside its container.</div>
+            </div>
+            <p class="description"><strong>Intended:</strong> The inner content should fit exactly within the light blue container without horizontal scrollbars or overflow.
+                <br><strong>Observed:</strong> The inner content is wider than its container, causing overflow.</p>
+        </section>
+
+        <section id="bug-5">
+            <h2>Bug 5: Misaligned List Items (Inline-Block Margins)</h2>
+            <ul class="icon-list">
+                <li>Item 1</li>
+                <li>Item 2</li>
+                <li>Item 3</li>
+            </ul>
+            <p class="description"><strong>Intended:</strong> List items should be evenly spaced horizontally and align nicely on one line.
+                <br><strong>Observed:</strong> There's unexpected extra space between list items, or they aren't aligning as a single row.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Advanced Debugging Practice</p>
+    </footer>
+</body>
+</html>
