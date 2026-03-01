@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const addTaskBtn = document.getElementById('add-task-btn');
     const taskList = document.getElementById('task-list');
     const tasksRemainingSpan = document.getElementById('tasks-remaining');
-        const tasksCompletedSpan = document.getElementById('tasks-completed');
+    const tasksCompletedSpan = document.getElementById('tasks-completed');
 
     let tasks = [];
 
@@ -22,21 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             listItem.innerHTML = `
-                <input type="checkbox" id="task-${index}" ${task.completed ? 'checked' : ''}>
+                <input type="checkbox" id="task-${index}" ${task.completed ? 'checked' : ''} class="task-checkbox">
                 <label for="task-${index}">${task.text}</label>
                 <i class="fas fa-trash delete-task-icon" data-index="${index}"></i>
             `;
 
-            listItem.querySelector('input[type="checkbox"]').addEventListener('change', () => {
-                tasks[index].completed = !tasks[index].completed;
-                updateCounts();
-                renderTasks();
-            });
-
-            listItem.querySelector('.delete-task-icon').addEventListener('click', (event) => {
-                const taskIndex = event.target.dataset.index;
-                deleteTask(taskIndex);
-            });
             taskList.appendChild(listItem);
         });
         updateCounts();
@@ -57,6 +47,27 @@ document.addEventListener('DOMContentLoaded', () => {
         tasksRemainingSpan.textContent = `${remaining} tasks remaining`;
         tasksCompletedSpan.textContent = `${completed} completed`;
     }
+
+    // --- Event Delegation for dynamically created elements ---
+    taskList.addEventListener('change', (event) => {
+        if (event.target.classList.contains('task-checkbox')) {
+            const index = Array.from(taskList.children).indexOf(event.target.closest('.task-item'));
+            if (index > -1) {
+                tasks[index].completed = event.target.checked; // Update state based on checkbox checked status
+                updateCounts(); // Update footer counts
+                renderTasks(); // Re-render to apply 'completed' class for styling
+            }
+        }
+    });
+
+    taskList.addEventListener('click', (event) => {
+        if (event.target.classList.contains('delete-task-icon')) {
+            const index = event.target.dataset.index;
+            if (index !== undefined) {
+                deleteTask(index); // Call existing deleteTask function
+            }
+        }
+    });
 
     addTaskBtn.addEventListener('click', addTask);
 

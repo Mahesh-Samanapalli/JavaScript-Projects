@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buggy HTML & CSS for Debugging Practice</title>
+    <link rel="stylesheet" href="buggy_styles.css">
+</head>
+<body>
+    <header>
+        <h1>Debugging Challenge</h1>
+        <p>Find and fix the HTML and CSS bugs in this page!</p>
+    </header>
+
+    <main>
+        <section id="buggy-headings-paragraphs">
+            <h2>1. Headings and Paragraphs Bug</h2>
+            <p>This paragraph is missing its closing tag.
+            <h3>Another heading, but it's nested incorrectly!</p>
+        </section>
+
+        <section id="buggy-links-images">
+            <h2>2. Links and Images Bug</h2>
+            <p>This link should go to <a href="https://www.openai.com" taget="_blank">OpenAI</a> but there's a typo in the attribute.</p>
+            <p>Broken image below:</p>
+            <img src="non_existent_image.jpg" alt="This image is broken">
+        </section>
+
+        <section id="buggy-lists">
+            <h2>3. Lists Bug</h2>
+            <ul>
+                <li>First item
+                <li>Second item</li>
+                <li>Third item</li
+            </ul>
+        </section>
+
+        <section id="buggy-div-span">
+            <h2>4. Div and Span Bug</h2>
+            <div class="wrong-class">
+                <p>This div uses the wrong class name, so its styles won't apply.</p>
+            </div>
+            <p>This <span class="highlighted">span</span> should be highlighted, but its class is misspelled.</p>
+        </section>
+
+        <section id="buggy-forms">
+            <h2>5. Forms Bug</h2>
+            <form action="#" method="post">
+                <label for="username">Username:</label>
+                <input type="text" id="user-name" name="username" required>
+
+                <label for="pass">Password:</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit" Submit</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Debugging Practice</p>
+    </footer>
+</body>
+</html>

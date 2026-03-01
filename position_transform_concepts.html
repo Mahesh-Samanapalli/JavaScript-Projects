@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Position and Transform Concepts</title>
+    <link rel="stylesheet" href="position_transform_styles.css">
+</head>
+<body>
+    <header>
+        <h1>Understanding CSS Positions and Transforms</h1>
+        <p>Explore how elements are placed and moved on the page.</p>
+    </header>
+
+    <main>
+        <section id="position-static">
+            <h2>1. `position: static;` (Default)</h2>
+            <div class="container">
+                <div class="box static-box">Static Box 1</div>
+                <div class="box static-box">Static Box 2</div>
+                <div class="box static-box">Static Box 3</div>
+            </div>
+            <p class="description">Elements with `position: static;` are laid out in the normal document flow. `top`, `right`, `bottom`, `left`, and `z-index` properties have no effect.</p>
+        </section>
+
+        <section id="position-relative">
+            <h2>2. `position: relative;`</h2>
+            <div class="container">
+                <div class="box relative-box-before">Box Before</div>
+                <div class="box relative-box">Relative Box</div>
+                <div class="box relative-box-after">Box After</div>
+            </div>
+            <p class="description">`position: relative;` keeps the element in the normal flow. `top`, `right`, `bottom`, `left` properties offset it from its *original position*, but it still occupies that original space. Its neighbors are unaffected by its visual move. It also creates a positioning context for absolute children.</p>
+        </section>
+
+        <section id="position-absolute">
+            <h2>3. `position: absolute;`</h2>
+            <h3>Scenario A: No Positioned Ancestor (Relative to Viewport/HTML)</h3>
+            <div class="container non-positioned-parent">
+                <div class="box absolute-box-no-parent">Absolute Box (no positioned parent)</div>
+                <div class="box static-sibling">Sibling</div>
+            </div>
+            <p class="description">`position: absolute;` removes the element from the normal document flow. It no longer takes up space. If no ancestor has a `position` other than `static`, it positions itself relative to the initial containing block (usually the viewport or the `<html>` element).</p>
+
+            <h3>Scenario B: With a Positioned Ancestor (`position: relative;`)</h3>
+            <div class="container positioned-parent">
+                <div class="box relative-sibling">Sibling (relative)</div>
+                <div class="box absolute-box-with-parent">Absolute Box (with relative parent)</div>
+                <div class="box relative-sibling">Sibling (relative)</div>
+            </div>
+            <p class="description">When an ancestor has `position: relative;` (or `absolute`, `fixed`, `sticky`), the absolute element positions itself relative to that ancestor's padding edge. Notice how the siblings flow as if the absolute box isn't there.</p>
+        </section>
+
+        <section id="position-fixed">
+            <h2>4. `position: fixed;`</h2>
+            <p class="description">Scroll down to see the fixed box stay in place.</p>
+            <div class="container fixed-box-container">
+                <div class="box fixed-box">Fixed Box</div>
+                <div class="box static-box" style="height: 150px;">Content 1</div>
+                <div class="box static-box" style="height: 150px;">Content 2</div>
+                <div class="box static-box" style="height: 150px;">Content 3</div>
+                <div class="box static-box" style="height: 150px;">Content 4</div>
+                <div class="box static-box" style="height: 150px;">Content 5</div>
+            </div>
+            <p class="description">`position: fixed;` removes the element from the normal document flow and positions it relative to the **viewport**. It stays in that position even when the page is scrolled.</p>
+        </section>
+
+        <section id="transform-translate">
+            <h2>5. `transform: translate();`</h2>
+            <div class="container">
+                <div class="box translate-box-before">Box Before</div>
+                <div class="box translate-box">Translated Box</div>
+                <div class="box translate-box-after">Box After</div>
+            </div>
+            <p class="description">`transform: translate();` moves an element relative to its *own current position* without affecting the document flow. It still occupies its original space, and its movement does not cause reflows for other elements. Percentage values are relative to the element's *own* width/height.</p>
+        </section>
+
+        <section id="absolute-translate-centering">
+            <h2>6. Combining `position: absolute;` and `transform: translate();` for Centering</h2>
+            <div class="container centering-parent">
+                <div class="box centered-element">Centered Box</div>
+            </div>
+            <p class="description">A powerful combination for perfect, flexible centering: `position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);` The `top/left` place the element's top-left corner at the center, and `translate` shifts it back by half its own dimensions to truly center it.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CSS Positioning & Transforms Tutorial</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+header {
+    background: #0056b3;
+    color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    color: #007bff;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #28a745;
+    margin-top: 25px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+code {
+    background-color: #e9ecef;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.note {
+    font-style: italic;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+.box {
+    background-color: #f0f8ff;
+    border: 1px solid #a9d9e6;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: center;
+    font-weight: bold;
+    color: #0056b3;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: content-box; /* Explicitly set for these examples */
+}
+
+/* Box Model Diagram Styles */
+.box-model-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.margin-outer {
+    background-color: rgba(255, 193, 7, 0.3); /* Yellowish for margin */
+    padding: 30px;
+    border: 2px dashed #ffc107;
+    text-align: center;
+}
+.border-outer {
+    background-color: transparent; /* Border is transparent */
+    border: 5px solid #dc3545; /* Reddish for border */
+    padding: 20px;
+}
+.padding-outer {
+    background-color: rgba(40, 167, 69, 0.3); /* Greenish for padding */
+    padding: 40px;
+    border: 2px dashed #28a745;
+}
+.content-outer {
+    background-color: rgba(0, 123, 255, 0.3); /* Blueish for content */
+    padding: 20px;
+    border: 2px dashed #007bff;
+    min-width: 150px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0056b3;
+    font-size: 1.2em;
+}
+
+
+/* Specific Examples */
+.content-example {
+    width: 150px;
+    height: 70px;
+    background-color: #e0f7fa;
+    color: #007bff;
+    border: 1px solid #007bff;
+}
+
+.padding-example {
+    width: 150px;
+    height: 70px;
+    padding: 20px;
+    background-color: #e6ffed;
+    color: #28a745;
+    border: 1px solid #28a745;
+}
+
+.border-example {
+    width: 150px;
+    height: 70px;
+    padding: 20px;
+    border: 5px solid #fd7e14;
+    background-color: #fff8e6;
+    color: #fd7e14;
+}
+
+.margin-example {
+    width: 150px;
+    height: 70px;
+    padding: 20px;
+    border: 1px solid #6c757d;
+    margin: 30px auto; /* Centered with margin */
+    background-color: #f2f2f2;
+    color: #6c757d;
+}
+
+.content-box-example {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid #dc3545;
+    background-color: #ffe0e0;
+    color: #dc3545;
+    margin: 20px 0;
+    box-sizing: content-box; /* Explicitly set */
+}
+
+.border-box-example {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid #28a745;
+    background-color: #e6ffe6;
+    color: #28a745;
+    margin: 20px 0;
+    box-sizing: border-box; /* Explicitly set */
+}
+
+.collapsing-margin-example {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.margin-top-bottom {
+    background-color: #cee8ff;
+    border: 1px solid #8ecdfd;
+    padding: 10px;
+    text-align: center;
+    color: #0056b3;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: #fff;
+    margin-top: 30px;
+    font-size: 0.9em;
+}
